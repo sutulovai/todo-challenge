@@ -1,0 +1,54 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:todo;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  flyway:
+    enabled: true
+    datasource:
+      url: jdbc:h2:mem:todo
+      username: sa
+    locations: classpath:db/migration
+
+  jooq:
+    sql-dialect: h2
+
+  h2:
+    console:
+      enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: todo-challenge
+
+logbook:
+  format:
+    style: http
+  write:
+    level: INFO
+  filter:
+    enabled: true
+  obfuscate:
+    headers:
+      - Authorization
+      - Cookie
+  correlation-id:
+    header-name: X-Correlation-Id
+
+logging:
+  level:
+    ROOT: INFO
+    org.flywaydb: DEBUG
+    org.zalando.logbook: TRACE
+  pattern:
+    console: "${spring.application.name} %clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr([%X{transactionId},%X{traceId:-},%X{spanId:-}]){blue}[%thread] %clr(%-5level) %clr(%logger{36}){magenta} - %msg%n"
